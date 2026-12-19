@@ -1,255 +1,1533 @@
-<!doctype html><html lang="zh-HK"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>MSAIB · Sem B 選科手冊</title>
-<style>
-*{box-sizing:border-box}body{margin:auto;background:#f4f5ef;color:#162f38;font:16px/1.6 "Segoe UI","Microsoft JhengHei",sans-serif;max-width:1080px;padding:24px}header{background:#103b43;color:white;padding:28px;border-radius:18px}h1{font-size:clamp(26px,4vw,40px);margin:6px 0}small{font-size:14px}header small{color:#b7e6d5;letter-spacing:1px}h2{font-size:21px;margin:24px 0 10px}button,a{color:#006357;font:inherit;font-weight:600;cursor:pointer}button{border:1px solid #b7ccc6;border-radius:8px;background:white;padding:6px 12px;margin:3px}button:hover,button.active{background:#09665e;color:white}article,section{background:white;border:1px solid #dae3dc;padding:16px;border-radius:13px}#week,#options,#lib{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,282px),1fr));gap:10px}article b,section b{display:block;font-size:18px}article{border-top:4px solid #14786c}article.add{border-color:#d69035}#summary{background:#d6ede3;padding:14px;border-radius:10px;margin:12px 0}#summary.bad{background:#ffe2d2;color:#8a3012}label{display:block;cursor:pointer}input{accent-color:#07665a;width:18px;height:18px;vertical-align:middle}section:has(:checked){border:2px solid #09665e;background:#edf9f2;padding:15px}p{margin:8px 0}details{margin:10px 0}summary{cursor:pointer;font-weight:bold}footer{padding:22px 0;color:#496367}progress{width:100%;accent-color:#15766b} @media print{button,#options,.controls,details{display:none}body{padding:0;font-size:12px}header{color:black;background:white;padding:0}section,article{break-inside:avoid}#lib,#week{grid-template-columns:repeat(3,1fr)}}
+<!doctype html>
+<html lang="zh-HK">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MSAIB · Sem B 選科手冊</title>
+    <style>
+      :root {
+        --ink: #23233d;
+        --muted: #535971;
+        --berry: #a50050;
+        --navy: #2c2946;
+        --line: #dcdfe9;
+        --rose: #fff0f6;
+        --focus: #1554bf;
+        --warning: #88340f;
+        --danger: #a1241b;
+        --radius: 8px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        max-width: 1380px;
+        margin: auto;
+        padding: 0 clamp(12px, 3vw, 42px) 28px;
+        font:
+          1rem/1.6 "Segoe UI",
+          "Microsoft JhengHei",
+          sans-serif;
+        color: var(--ink);
+        background: #f6f7fb;
+        overflow-wrap: anywhere;
+      }
+      p {
+        margin: 0.5rem 0;
+      }
+      .help,
+      small,
+      .bar span,
+      footer {
+        font-size: 0.875rem;
+        color: var(--muted);
+      }
+      a,
+      summary {
+        color: var(--berry);
+        font-weight: 600;
+      }
+      a {
+        text-underline-offset: 0.2em;
+      }
+      button,
+      select {
+        max-width: 100%;
+        min-height: 40px;
+        padding: 0.45rem 0.8rem;
+        border: 1px solid #b2b6c6;
+        border-radius: 5px;
+        font:
+          600 0.875rem/1.45 "Segoe UI",
+          "Microsoft JhengHei",
+          sans-serif;
+        color: var(--navy);
+        background: white;
+      }
+      button,
+      summary,
+      select,
+      label,
+      input {
+        cursor: pointer;
+      }
+      button {
+        overflow-wrap: anywhere;
+      }
+      button:disabled,
+      input:disabled,
+      label:has(input:disabled) {
+        cursor: default;
+      }
+      button:disabled {
+        opacity: 1;
+      }
+      button.active,
+      button:not(.lesson):hover:enabled,
+      #lockBtn:hover:enabled {
+        color: white;
+        border-color: var(--berry);
+        background: var(--berry);
+      }
+      :focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 2px;
+      }
+      input,
+      progress {
+        accent-color: var(--berry);
+      }
+      details {
+        margin: 0.75rem 0;
+      }
+      summary {
+        padding: 0.5rem 0;
+      }
+      :target {
+        scroll-margin-top: 1rem;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        :root {
+          scroll-behavior: smooth;
+        }
+      }
 
-.board{background:white;border:1px solid #cedcd7;border-radius:14px;overflow:hidden;margin:14px 0;break-inside:avoid}
-.bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 14px;gap:6px}
-.bar strong{font-size:18px}.bar button{font-size:14px}.bar span{color:#4a6566;font-size:13px}
-table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:14px}
-th,td{border:1px solid #dae5e1;padding:4px;text-align:center;overflow-wrap:anywhere}
-th{background:#f1f6f4;font-weight:600;padding:8px 2px}th:first-child{width:87px}
-th time{display:block;color:#496361;font:12px/1.5 "Segoe UI",sans-serif}
-td{height:94px;color:#b9c8c4}td:nth-last-child(-n+2){background:#fafbf5}
-.lesson{padding:7px 2px;background:#daf1e9;color:#08584c;border-radius:7px;border-top:3px solid #14786c;font-size:12px}
-.lesson b{display:block;font-size:14px}.lesson+.lesson{margin-top:4px}
-.lesson.try{background:#fff1d5;color:#74450c;border-color:#d69035}
-td.clash{background:#ffebe7;color:#ac281d;font-weight:700;box-shadow:inset 0 0 0 2px #c54034}
-.clash .lesson{background:white;color:#952b22;border:0;font-weight:400}
-#mobilePlan{display:none}#week{margin-top:8px}summary{color:#09665e}
-@media screen and (max-width:850px){body{padding:12px}header{padding:18px}#desktopPlan{display:none}#mobilePlan{display:table}th:first-child{width:54px}td{height:40px}td:nth-last-child(-n+2){background:white}.bar{padding:9px}}
-@media print{.board, .lesson,td,th{print-color-adjust:exact;-webkit-print-color-adjust:exact}th:first-child{width:65px}.lesson b{font-size:12px}.lesson{font-size:10px}body.only> :not(.board):not(#summary):not(header){display:none!important}header h1{font-size:20px}header small{color:#19483c}}
+      /* Masthead and navigation */
+      nav,
+      nav strong,
+      .tools,
+      .line,
+      .bar,
+      .links {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      nav {
+        gap: 1.35rem;
+        min-height: 68px;
+        padding: 10px 0;
+      }
+      nav strong {
+        gap: 12px;
+        margin-right: auto;
+        font-size: 1.25rem;
+        letter-spacing: 0.5px;
+      }
+      .mark {
+        display: inline-grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        color: white;
+        background: linear-gradient(140deg, #df3f16, #a90060 73%);
+        clip-path: polygon(0 0, 100% 0, 100% 75%, 70% 100%, 0 100%);
+        font:
+          italic 900 25px Arial,
+          sans-serif;
+      }
+      nav a {
+        color: var(--ink);
+        text-decoration: none;
+        font-size: 0.9375rem;
+        padding: 6px 0;
+      }
+      nav a:hover {
+        color: var(--berry);
+        text-decoration: underline;
+      }
+      header {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        padding: 1.5rem 2rem;
+        background: linear-gradient(106deg, #730039, #ad0054 52%, #ea431c);
+        color: white;
+      }
+      header svg {
+        position: absolute;
+        right: 0;
+        top: 0;
+        width: 53%;
+        height: 100%;
+        z-index: -1;
+      }
+      header small {
+        color: inherit;
+        font-weight: 600;
+        letter-spacing: 2px;
+      }
+      h1 {
+        font-size: clamp(1.75rem, 3vw, 2.45rem);
+        line-height: 1.3;
+        margin: 0.4rem 0 0.65rem;
+      }
+      h2 {
+        margin: 1.55rem 0 0.85rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 1.3125rem;
+        letter-spacing: 0.4px;
+      }
+      h2::before {
+        content: "";
+        width: 5px;
+        height: 1.1em;
+        background: linear-gradient(#ee4b21, #ae0059);
+      }
+      footer {
+        border-top: 2px solid var(--berry);
+        margin-top: 24px;
+        padding: 20px 0;
+      }
+      footer a {
+        display: inline-block;
+        padding: 0.25rem 0;
+      }
 
-body{max-width:1320px}header{padding:18px 25px}h1{font-size:30px}
-td{vertical-align:top;height:50px}td:empty:after{content:"–";display:block;padding-top:10px}
-.lesson{display:block;width:100%;border:1px solid #8cbfb4;border-left:4px solid #14786c;margin:0;padding:8px 5px;font-size:12px;line-height:1.45;font-weight:500;text-align:left}
-.lesson b{font-size:15px;letter-spacing:.2px}.lesson em{display:block;font-style:normal;font-size:12px;font-weight:700;margin-top:4px}
-.lesson.off,.clash .lesson.off{background:white;color:#314e55;border:1px dashed #8ca6a9;border-left:4px solid #bdcdce}
-.lesson.off em{color:#05665b}.lesson:hover{box-shadow:0 0 0 2px #137e73 inset}
-.lesson:focus-visible{outline:3px solid #205bc2;outline-offset:1px}
-.lesson .flag{color:#924514;display:block;font-weight:700}
-.clash .lesson:not(.off){border:1px solid #b23d33;border-left:4px solid #b23d33}
-#flexible{padding:8px 12px;border-bottom:1px solid #d1dedc}
-#flexible button{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px}
-#flexible em{margin:0 0 0 auto}.checks{padding:14px 18px;background:#fff;border-radius:12px}.checks p{border-top:1px solid #dae5e1;padding-top:8px}
-@media screen and (max-width:990px){#desktopPlan{display:none}#mobilePlan{display:table}th:first-child{width:53px}td{height:32px}td:empty:after{padding:0}}
-@media print{.lesson[aria-pressed=true]{display:block!important}.lesson.off,#flexible:has(.off),.lesson em,.checks,.help{display:none!important}td{height:52px}.lesson b{font-size:11px}.lesson{font-size:10px}}
+      /* Current and proposed schedules */
+      section,
+      article,
+      .board,
+      .checks {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        min-width: 0;
+      }
+      section,
+      article,
+      .checks {
+        padding: 1rem;
+      }
+      .tools {
+        gap: 7px;
+        margin: 0.75rem 0;
+      }
+      .tools small {
+        margin-left: auto;
+      }
+      #lockBtn {
+        background: var(--navy);
+        color: white;
+        border-color: transparent;
+      }
+      #lockBtn[aria-pressed="false"] {
+        background: #963248;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin: 12px 0;
+      }
+      .pair section {
+        padding: 14px 18px;
+        border-top: 3px solid var(--navy);
+      }
+      .pair section + section {
+        border-top-color: var(--berry);
+      }
+      .pair h3 {
+        margin: 0 0 0.4rem;
+        font-size: 1rem;
+      }
+      .line {
+        justify-content: space-between;
+        gap: 4px 10px;
+        border-top: 1px solid #edeef3;
+        padding: 6px 0;
+        font-size: 0.875rem;
+        font-variant-numeric: tabular-nums;
+      }
+      .line.new,
+      #changes {
+        color: var(--berry);
+      }
+      .line.gone {
+        color: var(--danger);
+      }
+      #changes {
+        font-size: 0.875rem;
+        margin: 4px 0;
+      }
+      #summary {
+        color: #642043;
+        background: #f7e7ef;
+        border-left: 4px solid var(--berry);
+        border-radius: var(--radius);
+        padding: 0.65rem 1rem;
+        margin: 0.75rem 0;
+        font-size: 0.9375rem;
+      }
+      #summary.bad {
+        background: #fff0e9;
+        border-color: #c63926;
+        color: #842117;
+      }
+      #summary .note,
+      #road .note {
+        display: block;
+        color: var(--warning);
+        margin-top: 0.25rem;
+      }
 
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
-.pair section{padding:12px 16px;border-top:4px solid #17806a}.pair section+section{border-top-color:#ce902f}
-.line{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 10px;border-top:1px solid #e1e8e4;font-size:14px;padding:5px 0}
-.line span{font-variant-numeric:tabular-nums}.line.new{color:#885000;font-weight:600}.line.gone{color:#a73122}
-.tools{display:flex;align-items:center;flex-wrap:wrap;gap:3px}.tools button{font-size:14px}
-.tools small{margin-left:auto}#lockBtn{background:#103b43;color:white}#lockBtn[aria-pressed=false]{background:#963d22}
-.lesson:disabled{opacity:1;cursor:default;box-shadow:none}.lesson.off:disabled{background:#f4f5f4}
-#changes{font-size:14px;margin:4px 0;color:#574326}.pair h3{margin:0 0 6px;font-size:16px}
-@media(max-width:720px){.pair{grid-template-columns:1fr}.tools small{margin-left:0}.line{font-size:13px}}
-@media print{.pair{break-inside:avoid}.controls{display:none!important}}
+      /* Weekly grid */
+      .board {
+        overflow: hidden;
+        margin: 14px 0;
+        box-shadow: 0 5px 22px #23213d09;
+      }
+      .bar {
+        justify-content: space-between;
+        gap: 8px;
+        padding: 12px 17px;
+      }
+      .bar strong {
+        font-size: 1.125rem;
+      }
+      #mobilePlan,
+      .printStatus {
+        display: none;
+      }
+      table {
+        width: 100%;
+        table-layout: fixed;
+        border-collapse: collapse;
+        font-size: 0.875rem;
+      }
+      th,
+      td {
+        border: 1px solid var(--line);
+        text-align: center;
+        padding: 4px;
+      }
+      th {
+        background: #f1f1f7;
+        padding: 9px 2px;
+        font-weight: 600;
+      }
+      th:first-child {
+        width: 6.25rem;
+      }
+      th time {
+        display: block;
+        font-size: 0.8125rem;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+      }
+      thead th {
+        background: var(--navy);
+        color: white;
+        border-color: #49465e;
+      }
+      thead th time {
+        color: inherit;
+      }
+      td {
+        height: 52px;
+        background: #fcfcfe;
+        vertical-align: top;
+      }
+      #desktopPlan td:nth-last-child(-n + 2),
+      #mobilePlan tr:nth-last-child(-n + 2) td {
+        background: #faf6fa;
+      }
+      td:empty::after {
+        content: "–";
+        display: block;
+        padding-top: 0.5rem;
+        color: #686e86;
+      }
+      .lesson {
+        display: block;
+        width: 100%;
+        text-align: left;
+        padding: 0.5rem 0.45rem;
+        font-weight: 500;
+        line-height: 1.48;
+        color: #272f61;
+        background: #ebeffb;
+        border-color: #cbd4ed;
+        border-left: 4px solid #394785;
+      }
+      .lesson + .lesson {
+        margin-top: 5px;
+      }
+      .lesson b {
+        display: block;
+        font-size: 0.9375rem;
+      }
+      .lesson em {
+        display: block;
+        margin-top: 4px;
+        font-style: normal;
+        font-weight: 700;
+      }
+      .lesson.try {
+        background: #ffedf5;
+        color: #88104b;
+        border-color: #edc1d6;
+        border-left-color: var(--berry);
+      }
+      .lesson.off {
+        background: white;
+        color: var(--ink);
+        border-color: #cdd0dc;
+        border-left-color: #989db3;
+      }
+      .lesson.off:disabled {
+        background: #f1f2f6;
+        color: var(--muted);
+      }
+      .lesson.off em,
+      .lesson.try em {
+        color: var(--berry);
+      }
+      .flag {
+        display: block;
+        font-weight: 600;
+        color: var(--warning);
+        font-size: 0.875rem;
+      }
+      .lesson .flag {
+        font-size: 0.8125rem;
+      }
+      .lesson:hover:enabled {
+        box-shadow: inset 0 0 0 2px var(--berry);
+      }
+      .lesson:focus-visible {
+        outline-offset: 1px;
+      }
+      .board td.clash {
+        color: var(--danger);
+        background: #ffe5e1;
+        font-weight: 700;
+        box-shadow: inset 0 0 0 2px #be3227;
+      }
+      .clash .lesson:not(.off) {
+        border-color: var(--danger);
+      }
+      #flexible {
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--line);
+      }
+      #flexible .lesson {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+        padding: 10px;
+      }
+      #flexible em {
+        margin: 0 0 0 auto;
+      }
 
-:root{--ink:#20223c;--berry:#a90052;--line:#dedfe7;--plum:#601345;--rose:#fff0f6;scroll-behavior:smooth}
-body{max-width:1380px;background:#f6f7fb;color:var(--ink);padding:0 clamp(12px,3vw,42px) 28px;font-family:"Segoe UI","Microsoft JhengHei",sans-serif}
-nav{display:flex;align-items:center;gap:22px;min-height:68px;flex-wrap:wrap;padding:10px 0}
-nav strong{font-size:20px;margin-right:auto;display:flex;align-items:center;gap:12px;letter-spacing:.5px}
-.mark{display:inline-grid;place-items:center;width:40px;height:40px;background:linear-gradient(140deg,#ee451a,#a90060 73%);clip-path:polygon(0 0,100% 0,100% 75%,70% 100%,0 100%);color:white;font:italic 900 25px Arial}
-nav a{text-decoration:none;color:var(--ink);font-size:15px}
-nav a:hover,a,summary{color:var(--berry)}
-header{position:relative;overflow:hidden;border-radius:0;background:linear-gradient(106deg,#730039,#ad0054 52%,#ea431c);isolation:isolate;padding:24px 32px;color:white}
-header svg{position:absolute;right:0;top:0;width:53%;height:100%;z-index:-1}
-header small{color:#fff;font-weight:600;letter-spacing:2px}h1{font-size:clamp(28px,3vw,39px);line-height:1.3;margin:7px 0 10px}
-h2{font-size:21px;letter-spacing:.4px;margin:25px 0 14px;display:flex;align-items:center;gap:10px}
-h2:before{content:'';background:linear-gradient(#ee4b21,#ae0059);height:23px;width:5px}
-button,.tools button,.bar button{border-radius:5px;border-color:#d7d8e2;color:#39334d;font-size:14px;padding:7px 13px}
-button.active,button:hover,#lockBtn:hover{background:var(--berry);color:white;border-color:var(--berry)}
-#lockBtn{background:#2a2844;color:white}#lockBtn[aria-pressed=false]{background:#993450}
-section,article,.board,.checks,#summary{border-radius:7px;border-color:var(--line)}
-.pair{gap:16px}.pair section{border-top:3px solid #34324e;padding:14px 18px}.pair section+section{border-color:var(--line);border-top-color:var(--berry)}
-.line{padding:6px 0;border-color:#edeef3}.line.new,#changes{color:var(--berry)}
-.help,.bar span,footer,small{font-size:14px;color:#575b72}
-#summary{background:#f7e7ef;border-left:4px solid var(--berry);color:#642043;padding:10px 16px;font-size:15px}
-#summary.bad{background:#fff0e9;border-color:#cc3925;color:#8a2414}
-.board{box-shadow:0 5px 22px #23213d09}.bar{padding:12px 17px}
-th,td{border-color:#e4e5ee}thead th{background:#2c2946;color:white;border-color:#46435d;padding:10px 2px}tbody th{background:#f1f1f7}th time{color:#4d4a60}
-td{background:#fcfcfe}td:nth-last-child(-n+2){background:#faf6fa}td:empty:after{color:#a4a5b6}
-button.lesson{font-size:13px;line-height:1.48;padding:8px 7px;background:#ebeffb;color:#272f61;border-color:#cbd4ed;border-left:4px solid #394785}
-button.lesson b{font-size:15px}button.lesson.try{background:#ffedf5;color:#88104b;border-color:#edc1d6;border-left-color:var(--berry)}
-button.lesson.off{color:#252641;border:1px solid #d9dbe6;border-left:3px solid #aeb0c4}
-button.lesson.off em,.lesson.try em{color:var(--berry)}button.lesson:hover:not(:disabled){box-shadow:inset 0 0 0 2px #b50058}
-button.lesson:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #2356b5;outline-offset:2px}
-button.lesson em{font-size:13px}.lesson .flag{color:#8b4217}td.clash{background:#ffe5e1}
-input,progress{accent-color:var(--berry)}section:has(:checked){border-color:var(--berry);background:#fff3f8}
-#lib section,#options section{display:flex;flex-direction:column;align-items:flex-start}#lib b,#options b{color:var(--berry)}
-#lib button{margin-top:auto}article{border-top-color:#394785}article.add{border-top-color:var(--berry)}
-footer{border-top:2px solid #c40059;margin-top:24px}details{padding:8px 0}
-@media(max-width:760px){nav{gap:14px;min-height:52px}nav strong{width:100%;font-size:18px}nav a{font-size:14px}header{padding:18px 14px;font-size:14px}header svg{opacity:.45}header small{font-size:12px}.pair{gap:8px}.tools small{width:100%}button.lesson{padding:6px 4px;font-size:12px}.tools button{margin:2px;padding:7px 9px}button.lesson b{font-size:14px}}
-@media print{nav,header svg,.tools,button:not(.lesson){display:none!important}header,header small{background:white;color:#161426}body{background:white}thead th{background:#eee;color:#111}header{padding:4px}}
-</style>
-<nav><strong><span class="mark" aria-hidden="true">M</span>MSAIB Planner</strong><a href="#schedule">每週課表</a><a href="#compare">科目比較</a><a href="#outlines">課程大綱</a><a href="#dates">選科日程</a></nav>
-<header><svg aria-hidden="true" viewBox="0 0 620 180" preserveAspectRatio="xMaxYMid slice"><path fill="#700345" opacity=".35" d="M40 180 275 0 340 180Z"/><path fill="#ff9863" opacity=".35" d="M275 0 500 0 340 180Z"/><path fill="#d40754" d="M340 180 500 0 620 140 620 180Z"/><path fill="#920349" opacity=".6" d="M400 180 620 32 620 180Z"/><path fill="#ff784b" opacity=".45" d="M500 0H620V140Z"/><path d="M30 180 275 0 340 180 500 0 620 140M120 180 620 35M20 30 620 160" fill="none" stroke="#fff" opacity=".26"/></svg><small>CITYUHK　 /　 2026–27　 /　 SEMESTER B</small><h1>AI in Business 選科時間表</h1>兼讀制　·　平日 19:00 起及週末　·　11 CU 上限　·　非官方學生工具</header>
-<h2>試排方案</h2><small>所有選擇只儲存喺呢個瀏覽器，無需登入。第一次用可以先揀已登記班，再設定原有課表。</small>
-<div class="controls tools"><button onclick="setBase()">設定原有課表</button><button id="lockBtn" onclick="changeLock()"></button>
-<button id="aBtn" onclick="switchPlan(0)">方案 A</button><button id="bBtn" onclick="switchPlan(1)">方案 B</button>
-<button onclick="preset(-1)">重設目前方案</button><button onclick="exportPlan()">下載選科清單 CSV</button><small id="saveState" role="status"></small></div>
-<div class="pair"><section><h3>原有課表</h3><div id="original"></div></section>
-<section><h3 id="trialTitle"></h3><div id="trial"></div><div id="changes"></div></section></div>
-<div class="controls tools">快速套用到目前方案　<button onclick="preset(2)">完成 Business Core</button><button onclick="preset(12)">IS6924 · AI 開發</button><button onclick="preset(3)">IS6941 · Machine Learning</button><button onclick="window.print()">列印全部</button></div>
-<p class=help>撳白色班別試加，再撳就移除。撞堂會保留兩科並標紅。解鎖先可以試移除已登記班或轉班，重新上鎖會放返兩班。撳「設定原有課表」可以將目前試排設成已登記班，試排唔會改 AIMS。</p>
-<div id=summary aria-live=polite></div><div class="board" id="schedule">
-<div class="bar"><strong>每週課表</strong><span>2027 年 1 月 11 日 – 4 月 17 日　·　香港時間</span><button onclick="printWeek()">只印課表 / 儲存 PDF</button></div>
-<table id="desktopPlan" aria-label="每週課表，按星期排列"></table><table id="mobilePlan" aria-label="每週課表，按時段排列"></table>
-<div id="flexible"></div><div class="bar"><span id="loadStats"></span><span>深藍 已登記　洋紅 試加　白色 未揀　紅框 撞堂</span></div></div>
-<details><summary>睇科目全名、班別同 CRN</summary><div id=week></div></details>
-<p id=road></p><small>學分預算以 Sem A 已完成 12 CU（AI Core 3、Business Core 6、選修 3）為例。請對照自己嘅 Degree Audit。考試同補堂時間另查。</small>
-<div class="checks"><b>2026/27 Sem B · 畢業要求核對</b>　2026/12/19–20 AIMS 班別快照
-<p><b>AI Core · 2 科</b>　IS6423、IS5542。IS6400 係 IS6423 嘅 precursor。IS5542 S02 星期六夜班額滿，只供模擬。IS6423 另有星期三日班，唔夾你嘅時間。</p>
-<p><b>Business Core · 4 揀 1</b>　MGT6310 冇先修要求。MS6219 要 MS5218。MKT6614 要 MKT5610，另列 MKT5612 做 precursor，夜班撞 IS6423。MS5215 喺今次 Sem B 清單搵唔到。</p>
-<p><b>Electives · 12 個選項，仲欠 9 CU</b>　IS5413、IS5540、IS6640、IS6941 有夜班。IS6912 冇固定時段，要先攞導師批准。IS6620 只有平日日班。IS5238、IS5411、IS5740、IS5940、IS6335、IS6400 喺今次 Sem B 清單搵唔到。</p>
-<p><b>額外選項 · IS6924</b>　MSAIB 專班，選修認列待確認。呢度暫按選修試計。Audit 容許最多兩科由 Programme Leader 批准嘅選修，其中一科可由商學院其他學系開辦。未核准嘅其他科目唔會自動計入。</p>
-<small>呢份清單只涵蓋 Audit 指名嘅選項同 IS6924，唔保證實時學額、未公布嘅班別或個別批核結果。</small></div>
-<h2 class=controls id="compare">比較候選科</h2><p class=controls>剔選或取消就會更新課表。位數係 2026/12/19 AIMS 快照（IS6924 係 12/20 00:07），唔會自動更新。試排唔會改動 AIMS。</p><div id=options></div>
-<h2 id="outlines">官方課程大綱</h2><p>撳 PDF 會開啟 CityU 官方課程大綱。比例按 2026/27 syllabus，開學後以老師公布為準。</p><div id=lib></div>
-<footer id="dates"><b>選科日程</b><p>12/21 起申請非網上加科 · 12/23 起查 time ticket · 2027/1/4–1/18 網上選科 · 1/11 開學</p>
-<a href="https://banweb.cityu.edu.hk/pls/PROD/hwscrssh_cityu.P_GetCrse">AIMS 查班</a>　<a href="https://degreeaudit.cityu.edu.hk:9040/dashboard/worksheets/WEB31">Degree Audit</a>　<a href="https://www.cityu.edu.hk/sgs/student/masters/coursereg/guide">SGS 日程</a>　<a href="https://www.cityu.edu.hk/sgs/student/masters/coursereg/process">學分限制</a>
-<p>只供個人規劃。A、B 方案會嘗試儲存喺本機瀏覽器，換裝置或瀏覽器未必保留。重新開啟或切換方案會鎖定當前必修選擇，保留試排結果。CSV 係試排紀錄，唔會提交選科。</p></footer>
-<script>
-const rows=[
-['IS6423','AI for Business Applications',50,1,'S61',13421,'LI 3505','查 AIMS','參與練習 10% · 小組 40% · 兩部分要分別合格（平時分同期末試）'],
-['IS5542','Generative AI for Business',50,6,'S01',13420,'MMW 2450','查 AIMS','參與練習 10% · 小組 40% · 平時分同期末試要分別合格'],
-['MGT6310','People Analytics',70,5,'S64',14011,'LI 2610 / 4412','85 位','HR 數據分析 · 小組 30% · 練習 30% · 參與 10% · 三項均列明唔准用 GenAI'],
-['IS6941','Machine Learning and Social Media Analytics',100,3,'S61',12177,'YEUNG LT-5','84 位','個人測驗 40% · 小組 40%（兩項都禁用 GenAI）· 練習同反思各 10%'],
-['IS5413','Database Management Systems',30,5,'C61',10747,'LAU LT-501','103 位','資料庫設計同 SQL · 自備電腦 · 平時分同期末試要分別合格'],
-['IS6640','Information Systems Planning and Strategy',60,4,'S61',10624,'LAU LT-501','95 位','資訊系統策略同業務規劃 · 平時分同期末試要分別合格'],
-['IS5540','Project Management and Quality Assurance',60,4,'S61',10622,'LI G600','97 位','項目管理同品質保證 · WEB=N，要另申請'],
-['MS6219','Predictive Modeling and Forecasting for Business',50,4,'CP2',14024,'YEUNG G7510','1 位','兩份功課共 20% · Project 30% · 要先修 MS5218'],
-['MKT6614','Advanced Marketing Analytics',100,1,'SA1',15557,'LI 1614','1 位','同 IS6423 S61 同時段 · 要先修 MKT5610，MKT5612 係 precursor'],
-['IS6620','Large Language Model with Prompt Engineering for Business',50,0,'','','','','本學期 MSAIB 只有日堂，唔符合你嘅時間'],
-['IS6400','Business Data Analytics',60,0,'','','','','2026/27 只列 Sem A，下年時間未定'],
-['IS6912','Information Systems Project',100,0,'','','','','D61 · CRN 10626 · AIMS 今期列 3 CU，冇時間，須經 AIMS 電子表格附導師批准電郵。大綱列兩學期 0–6 CU，請核對跨學期安排。'],
-['IS6924','AI-Powered Development for Business Innovation',100,3,'S61',15881,'YEUNG G4702','80 位 · 無候補','MSAIB 專班 · LIU Zhaobin · 冇先修要求 · 個人功課 30% · 期中項目 25% · 小組期末項目 35% · 參與 10% · 四項都容許用 GenAI']
-]
-const $=id=>document.getElementById(id),biz=i=>[2,7,8].includes(i),slot=r=>'星期'+'日一二三四五六'[r[3]]+' '+(r[4]=='S01'?'10:00–12:50':'19:00–21:50')
-rows.forEach((r,i)=>{
-if(r[3])$('options').innerHTML+='<section><label><b><input type=checkbox onchange="toggle(+this.value)" value="'+i+'"> '+r[0]+' · '+(biz(i)?'Business Core':'Elective')+'</b>'+r[1]+'<br>'+slot(r)+'<br><small>'+r[4]+' · CRN '+r[5]+' · '+r[7]+'<br>'+r[8]+'</small></label></section>'
-$('lib').innerHTML+='<section><b>'+r[0]+'</b>'+r[1]+'<br>平時分 '+r[2]+'%　期末試 '+(100-r[2])+'%<p><small>'+r[8]+'</small></p><button onclick="downloadPDF('+i+')">官方 PDF</button> <a target=_blank href="https://www.cityu.edu.hk/catalogue/pg/202627/course/'+r[0]+'.htm">課程目錄</a></section>'
-})
-for(const id of ['options','lib']){const grid=document.getElementById(id);if(grid.lastElementChild)grid.prepend(grid.lastElementChild)}
-rows[11].splice(4,4,'D61',10626,'時間待定','50 位')
-rows.push(['IS5542',rows[1][1],50,6,'S02',13512,'YEUNG LT-5','額滿','候補'])
-const labels=['AI 商業應用','生成式 AI','人力分析','機器學習','資料庫管理','資訊系統策略','項目管理','商業預測','市場分析','','','資訊系統項目','AI 應用開發','生成式 AI']
-const flags={0:'IS6400 係 precursor',6:'另交申請',7:'先修 MS5218',8:'先修 MKT5610',11:'時間待定 · 須導師批准',12:'選修認列待確認',13:'額滿 · 只供試排'}
-const enrolled=[], chosen=new Set()
-const boxes=[...document.querySelectorAll('input')]
-const storeKey='msaib.public.27.v1'
-let plans=[[],[]], activePlan=0, locked=true
-function persist(){
- plans[activePlan]=[...chosen]
- try{localStorage.setItem(storeKey,JSON.stringify({plans,activePlan,enrolled}));$('saveState').textContent='已儲存喺呢個瀏覽器'}
- catch{$('saveState').textContent='未能自動儲存，請下載 CSV 留底'}
-}
-function start(){
- try{
- const val=JSON.parse(localStorage.getItem(storeKey))
- if(val&&[0,1].includes(val.activePlan)&&Array.isArray(val.plans)&&val.plans.length===2&&val.plans.every(a=>Array.isArray(a)&&a.every(i=>Number.isInteger(i)&&rows[i]&&(rows[i][3]||i===11))&&new Set(a.map(i=>rows[i][0])).size===a.length)){
- plans=val.plans;activePlan=val.activePlan;if(Array.isArray(val.enrolled))enrolled.push(...val.enrolled.filter(i=>Number.isInteger(i)&&rows[i]&&(rows[i][3]||i===11)))}
- }catch{}
- switchPlan(activePlan)
-}
-function switchPlan(n){
- activePlan=n;chosen.clear();plans[n].forEach(i=>chosen.add(i));locked=true;render()
-}
-function setBase(){
- if(!confirm('用目前試排取代原有課表？兩個方案都會以呢個組合作比較，唔會改 AIMS。'))return
- enrolled.splice(0,enrolled.length,...chosen);locked=true;render()
-}
-function changeLock(){
- locked=!locked
- if(locked){enrolled.forEach(i=>{for(const j of chosen)if(rows[i][0]===rows[j][0])chosen.delete(j);chosen.add(i)})}
- render()
-}
-function protectedRow(i){return locked&&enrolled.some(k=>rows[k][0]===rows[i][0])}
-function preset(n){locked=true;chosen.clear();enrolled.forEach(i=>chosen.add(i));if(n>=0&&!protectedRow(n))chosen.add(n);render()}
-function toggle(i){
- if(protectedRow(i))return
- if(chosen.has(i))chosen.delete(i)
- else{for(const k of chosen)if(rows[k][0]===rows[i][0])chosen.delete(k);chosen.add(i)}
- render()
-}
-function pick(i,btn){
- const region=btn.closest('table, #flexible').id
- toggle(i)
- document.querySelector('#'+region+' [data-row="'+i+'"]')?.focus({preventScroll:true})
-}
-function card(i){
- const r=rows[i],on=chosen.has(i),base=enrolled.includes(i)
- const action=protectedRow(i)?(base?(on?'已登記 · 已鎖定':'已移除 · 解鎖還原'):(on?'試轉班 · 已鎖定':'解鎖先可轉班')):on?(base?'✓ 已登記 · 試移除':'− 移除'):(base?'＋ 放返已登記班':(i===13?'⇄ 模擬轉班':'＋ 試加'))
- return '<button type="button" class="lesson '+(on?(base?'':'try'):'off')+'" data-row="'+i+'" aria-pressed="'+on+'" '+(protectedRow(i)?'disabled ':'')+'onclick="pick('+i+',this)"  title="'+r[1]+' · '+r[7]+'"><b>'+r[0]+' '+r[4]+'</b>'+labels[i]+'<br>'+r[6]+' · '+r[5]+(flags[i]?'<span class="flag">'+flags[i]+'</span>':'')+'<em>'+action+'</em></button>'
-}
+      /* Audit, electives and outlines */
+      .credits {
+        margin: 1rem 0;
+      }
+      .credits h2 {
+        margin-top: 0;
+      }
+      #road b {
+        display: block;
+        font-size: 1.125rem;
+      }
+      #road progress {
+        display: block;
+        width: 100%;
+        height: 1rem;
+        margin: 0.45rem 0;
+      }
+      #history {
+        border-top: 1px solid var(--line);
+        padding-top: 0.25rem;
+        margin-bottom: 0.35rem;
+      }
+      #creditFields {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+        gap: 0.8rem;
+      }
+      #creditFields label {
+        display: flex;
+        gap: 0.6rem;
+        align-items: center;
+        justify-content: space-between;
+        font-weight: 600;
+      }
+      #creditFields select {
+        min-width: 5rem;
+        font-size: 1rem;
+      }
+      .checks p {
+        border-top: 1px solid var(--line);
+        padding-top: 0.6rem;
+      }
+      #week,
+      #options,
+      #lib {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
+        gap: 12px;
+      }
+      article {
+        border-top: 4px solid #394785;
+      }
+      article.add {
+        border-top-color: var(--berry);
+      }
+      article b,
+      #options b,
+      #lib b {
+        display: block;
+        font-size: 1.0625rem;
+      }
+      #lib b,
+      #options b {
+        color: var(--berry);
+      }
+      #options section {
+        padding: 0;
+      }
+      #options label {
+        display: block;
+        height: 100%;
+        padding: 1rem;
+      }
+      #options input {
+        width: 1.15rem;
+        height: 1.15rem;
+        vertical-align: middle;
+        margin: 0 0.3rem 0 0;
+      }
+      #options section:has(:checked) {
+        border-color: var(--berry);
+        background: var(--rose);
+      }
+      #lib section {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+      }
+      #lib .links {
+        margin-top: auto;
+        gap: 0.5rem 1rem;
+        padding-top: 0.4rem;
+      }
+      .links a {
+        display: inline-block;
+        font-size: 0.9375rem;
+        padding: 0.4rem 0;
+      }
+      .links a:first-child {
+        background: var(--berry);
+        color: white;
+        border-radius: 5px;
+        padding: 0.45rem 0.9rem;
+        text-decoration: none;
+      }
+      .links a:first-child:hover {
+        background: #77003a;
+      }
 
-function printWeek(){
- document.body.classList.add('only')
- try{window.print()}finally{document.body.classList.remove('only')}
-}
-function timetable(ids){
- const days=[1,2,3,4,5,6,7],periods=['10:00–12:50','19:00–21:50']
- const day=d=>'星期'+'一二三四五六日'[d-1]
- const hour=t=>(t?'晚上':'上午')+'<time>'+periods[t]+'</time>'
- function cell(d,t){
-  const group=rows.map((_,i)=>i).filter(i=>rows[i][3]===d&&slot(rows[i]).endsWith(periods[t]))
-  const conflict=group.filter(i=>chosen.has(i)).length>1
-  return '<td'+(conflict?' class="clash">撞堂':'>')+group.map(card).join('')+'</td>'
- }
- $('flexible').innerHTML=card(11)
- function grid(cols,lines,label,heading,content){
-  return '<thead><tr><th scope="col">時段</th>'+cols.map(c=>'<th scope="col">'+label(c)+'</th>').join('')+'</tr></thead><tbody>'+lines.map(l=>'<tr><th scope="row">'+heading(l)+'</th>'+cols.map(c=>content(c,l)).join('')+'</tr>').join('')+'</tbody>'
- }
- $('desktopPlan').innerHTML=grid(days,[0,1],day,hour,cell)
- $('mobilePlan').innerHTML=grid([0,1],days,hour,day,(t,d)=>cell(d,t))
- const used=new Set(ids.map(i=>rows[i][3]).filter(Boolean))
- $('loadStats').textContent='已知時段每週返學 '+used.size+' 日　·　'+(used.size===7?'每日都有堂':days.filter(d=>!used.has(d)).map(day).join('、')+' 冇堂')
-}
-function at(i){return i===11?'時間待定':slot(rows[i])}
-function compare(ids,w){
- const letter='AB'[activePlan]
- const added=ids.filter(i=>!enrolled.includes(i)),removed=enrolled.filter(i=>!chosen.has(i))
- const line=i=>'<div class="line '+(added.includes(i)?'new':'')+'"><span>'+at(i)+'</span><strong>'+rows[i][0]+' '+rows[i][4]+'</strong><span>'+rows[i][6]+'</span></div>'
- $('original').innerHTML=enrolled.map(line).join('')||'喺下面揀班，再撳「設定原有課表」。'
- $('trial').innerHTML=ids.map(line).join('')||'暫時冇揀科'
- $('trialTitle').textContent='試排 '+letter+'　·　'+3*ids.length+' CU　·　'+ids.filter(i=>rows[i][2]<100).length+' 科有期末試'
- const list=a=>a.map(i=>rows[i][0]+' '+rows[i][4]).join('、')
- $('changes').textContent=[added.length?'試加 '+list(added):'',removed.length?'試移除 '+list(removed):'',ids.includes(12)?'IS6924 選修認列待確認':''].filter(Boolean).join('　')||'同原有課表一樣'
- $('lockBtn').textContent=locked?'已鎖定 · 解鎖試排':'重新上鎖並還原原有班別'
- $('lockBtn').setAttribute('aria-pressed',String(locked))
- ;['aBtn','bBtn'].forEach((id,n)=>{$(id).className=n===activePlan?'active':'';$(id).setAttribute('aria-pressed',String(n===activePlan))})
- persist()
-}
-function exportPlan(){
- const lines=[['方案','試排狀態','科目','名稱','班別','CRN','時間','課室','CU','平時分 %','期末試 %','備註','方案提示']]
- for(const i of new Set([...enrolled,...chosen])){
- const r=rows[i]
- lines.push(['AB'[activePlan],!chosen.has(i)?'試移除':enrolled.includes(i)?'保留':'試加',r[0],r[1],r[4],r[5],at(i),r[6],3,r[2],100-r[2],flags[i]||'', $('summary').innerText])
- }
- const csv=lines.map(line=>line.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n')
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));a.download='MSAIB-SemB-Plan-'+ 'AB'[activePlan]+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
-}
-function render(){
-boxes.forEach(x=>{x.checked=chosen.has(+x.value);x.disabled=protectedRow(+x.value)})
-let ids=[...chosen].sort((a,b)=>rows[a][3]-rows[b][3]),cu=3*ids.length,w=[],bc=ids.filter(biz).length,ai=ids.filter(i=>[0,1,13].includes(i)).length,el=ids.length-ai-bc
-const kept=enrolled.filter(i=>chosen.has(i)).length
-if(chosen.has(11))w.push('IS6912 · 3 CU，未能核對時間。要附導師批准電郵，確認跨學期安排。')
-if(chosen.has(13))w.push('IS5542 S02 額滿，未有確實學位。')
-if(cu>11)w.push('超過 part-time 11 CU 上限，請減科')
-if(bc>1)w.push('只欠一科 Business Core，額外科目唔會自動當選修')
-ids.forEach((i,k)=>{if(k&&slot(rows[ids[k-1]])===slot(rows[i]))w.push(rows[ids[k-1]][0]+' 同 '+rows[i][0]+' 撞堂')})
-if(ids.includes(12)&&ids.includes(3)&&!w.some(x=>x.includes('撞堂')))w.push('IS6924 同 IS6941 撞堂')
-if(ids.includes(7))w.push('未確認 MS5218 先修資格')
-if(ids.includes(8))w.push('未確認 MKT5610 同 MKT5612 資格')
-if(ids.includes(6))w.push('IS5540 夜班要另申請')
-$('summary').className=w.length?'bad':''
-$('summary').innerHTML='<b>Sem B　'+cu+' CU　·　保留 '+kept*3+' CU　·　試加 '+(cu-kept*3)+' CU</b>'+(kept<enrolled.length?' · 模擬移除咗 '+(enrolled.length-kept)+' 班，AIMS 冇變動。':'')+'<br>'+(w.length?w.join('<br>'):'上堂時間冇重疊，符合一般 part-time 學分上限。')
-compare(ids,w)
-timetable(ids)
-$('week').innerHTML=ids.map(i=>{let r=rows[i];return '<article class="'+(!enrolled.includes(i)?'add':'')+'">'+(i===11?'待約時間':slot(r))+'<b>'+r[0]+'　'+r[4]+'</b>'+r[1]+'<br>'+r[6]+'<br><small>CRN '+r[5]+' · '+(enrolled.includes(i)?'已登記':'試加')+'</small></article>'}).join('')
-$('road').innerHTML=w.length?'請先處理以上提示，再確認畢業進度。':'<b>預計完成 '+(12+cu)+' / 30 CU</b><progress max=30 value="'+(12+cu)+'"></progress>之後仲欠 AI Core '+(2-ai)*3+' CU、Business Core '+(1-bc)*3+' CU 同選修 '+(3-el)*3+' CU。'+(ai<2?'試排少咗 AI 必修，記得補返。':bc?'建議下年 Sem A 排兩科選修、Sem B 排一科。':'之後優先補 Business Core，再揀選修。')+' 下學年開班同時間未確認。';if(ids.includes(12))$('road').innerHTML+='<br><b>IS6924 暫按 3 CU 選修計。</b> AIMS 列明係 MSAIB 專班。請確認選修認列同需唔需要 Programme Leader 批核。'
-}
+      @media screen and (max-width: 64rem) {
+        #desktopPlan {
+          display: none;
+        }
+        #mobilePlan {
+          display: table;
+        }
+        th:first-child {
+          width: 3.5rem;
+        }
+        td {
+          height: 34px;
+        }
+        td:empty::after {
+          padding: 0;
+        }
+        header::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(95deg, #76003444, #63002677);
+          z-index: -1;
+        }
+      }
+      @media screen and (max-width: 47.5rem) {
+        nav {
+          gap: 0.3rem 0.8rem;
+          padding: 0.6rem 0;
+        }
+        nav strong {
+          width: 100%;
+          font-size: 1.125rem;
+        }
+        nav a {
+          font-size: 0.875rem;
+        }
+        header {
+          padding: 1.15rem 0.9rem;
+          font-size: 0.875rem;
+        }
+        header svg {
+          opacity: 0.45;
+        }
+        header small {
+          letter-spacing: 1px;
+          font-size: 0.8125rem;
+        }
+        .pair {
+          grid-template-columns: 1fr;
+          gap: 0.6rem;
+        }
+        .tools small {
+          width: 100%;
+        }
+        button,
+        .links a {
+          min-height: 44px;
+        }
+        .tools button {
+          padding: 0.45rem 0.6rem;
+        }
+        .bar {
+          padding: 10px 12px;
+        }
+        .lesson {
+          padding: 6px 4px;
+        }
+        .lesson b {
+          font-size: 0.875rem;
+        }
+        #flexible .lesson {
+          display: block;
+        }
+        #flexible em {
+          margin-top: 0.3rem;
+        }
+      }
 
-function downloadPDF(i){window.open('https://www.cityu.edu.hk/catalogue/pg/202627/course/'+rows[i][0]+'.pdf','_blank','noopener,noreferrer')}
-start()
-</script></html>
+      /* Printed schedules retain explicit labels even without colour. */
+      @media print {
+        body {
+          padding: 0;
+          color: #111;
+          background: white;
+          font-size: 10pt;
+        }
+        nav,
+        header svg,
+        .controls,
+        .help,
+        details,
+        .bar button,
+        .lesson.off,
+        .lesson em,
+        #options,
+        #flexible:has(.off),
+        .board .bar:last-child span:last-child {
+          display: none;
+        }
+        body.only > :not(.board):not(#summary):not(header) {
+          display: none !important;
+        }
+        header,
+        header small {
+          background: white;
+          color: #111;
+          padding: 0;
+        }
+        h1 {
+          font-size: 16pt;
+        }
+        header small,
+        .bar span,
+        #summary {
+          font-size: 10pt;
+        }
+        .pair,
+        .board,
+        section,
+        article,
+        .checks {
+          break-inside: avoid;
+        }
+        .board {
+          overflow: visible;
+          box-shadow: none;
+        }
+        .bar {
+          padding: 6px 8px;
+        }
+        thead th {
+          background: #edeef2;
+          color: #111;
+        }
+        th:first-child {
+          width: 4.6rem;
+        }
+        th,
+        td {
+          font-size: 9pt;
+          border-color: #a8a8ae;
+          padding: 3px;
+        }
+        td {
+          height: 36px;
+        }
+        .lesson,
+        .lesson.try {
+          padding: 4px 2px;
+          min-height: 0;
+          color: #111;
+          font-size: 8pt;
+        }
+        th time,
+        .lesson b,
+        .lesson .flag {
+          font-size: 8pt;
+        }
+        .lesson .printStatus {
+          display: block;
+          margin-top: 3px;
+          font-weight: bold;
+        }
+        #flexible .lesson.off {
+          display: none;
+        }
+        #lib {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .links a:first-child {
+          background: none;
+          padding: 0;
+          color: #111;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <strong>
+        <span class="mark" aria-hidden="true">M</span>
+        MSAIB Planner
+      </strong>
+      <a href="#schedule">每週課表</a>
+      <a href="#compare">科目比較</a>
+      <a href="#outlines">課程大綱</a>
+      <a href="#dates">選科日程</a>
+    </nav>
+    <header>
+      <svg aria-hidden="true" viewBox="0 0 620 180" preserveAspectRatio="xMaxYMid slice">
+        <path fill="#700345" opacity=".35" d="M40 180 275 0 340 180Z" />
+        <path fill="#ff9863" opacity=".35" d="M275 0 500 0 340 180Z" />
+        <path fill="#d40754" d="M340 180 500 0 620 140 620 180Z" />
+        <path fill="#920349" opacity=".6" d="M400 180 620 32 620 180Z" />
+        <path fill="#ff784b" opacity=".45" d="M500 0H620V140Z" />
+        <path
+          d="M30 180 275 0 340 180 500 0 620 140M120 180 620 35M20 30 620 160"
+          fill="none"
+          stroke="#fff"
+          opacity=".26"
+        />
+      </svg>
+      <small>CITYUHK　 /　 2026–27　 /　 SEMESTER B</small>
+      <h1>AI in Business 選科時間表</h1>
+      兼讀制　·　平日 19:00 起及週末　·　11 CU 上限　·　非官方學生工具
+    </header>
+    <h2>試排方案</h2>
+    <small>
+      所有選擇只儲存喺呢個瀏覽器，無需登入。第一次用先喺課表揀已登記嘅班，再撳「設定原有課表」。
+    </small>
+    <div class="controls tools">
+      <button onclick="setBase()">設定原有課表</button>
+      <button id="lockBtn" onclick="changeLock()"></button>
+      <button id="aBtn" onclick="switchPlan(0)">方案 A</button>
+      <button id="bBtn" onclick="switchPlan(1)">方案 B</button>
+      <button onclick="preset()">重設目前方案</button>
+      <button onclick="exportPlan()">下載選科清單 CSV</button>
+      <small id="saveState" role="status"></small>
+    </div>
+    <div class="pair">
+      <section>
+        <h3>
+          原有課表
+          <span id="baseTotal"></span>
+        </h3>
+        <div id="original"></div>
+      </section>
+      <section>
+        <h3 id="trialTitle"></h3>
+        <div id="trial"></div>
+        <div id="changes"></div>
+      </section>
+    </div>
+    <div class="controls tools">
+      用原有課表加一科，取代目前試排　
+      <button onclick="preset(14011)">MGT6310 · Business Core</button>
+      <button onclick="preset(15881)">IS6924 · AI 開發</button>
+      <button onclick="preset(12177)">IS6941 · Machine Learning</button>
+      <button onclick="window.print()">列印全部</button>
+    </div>
+    <p class="help">
+      撳白色班別試加，再撳就移除。同一科轉班會取代舊班，唔同科撞堂會保留並標紅。解鎖先可以試改已登記班，重新上鎖會還原原有班別。試排唔會改動
+      AIMS。
+    </p>
+    <div id="summary" role="status"></div>
+    <div class="board" id="schedule">
+      <div class="bar">
+        <strong id="weekTitle">每週課表</strong>
+        <span>2027 年 1 月 11 日 – 4 月 17 日　·　香港時間</span>
+        <button onclick="printWeek()">只印課表 / 儲存 PDF</button>
+      </div>
+      <table id="desktopPlan" aria-label="每週課表，按星期排列"></table>
+      <table id="mobilePlan" aria-label="每週課表，按時段排列"></table>
+      <div id="flexible"></div>
+      <div class="bar">
+        <span id="loadStats"></span>
+        <span>深藍 已登記　洋紅 試加　白色 未揀　紅框 撞堂</span>
+      </div>
+    </div>
+    <details>
+      <summary>睇科目全名、班別同 CRN</summary>
+      <div id="week"></div>
+    </details>
+    <section class="credits">
+      <h2>畢業學分預算</h2>
+      <div id="road" aria-live="polite"></div>
+      <details id="history">
+        <summary id="creditTitle">更改之前修讀嘅學分</summary>
+        <p>按自己嘅 Degree Audit 填寫已計入畢業要求嘅學分。呢個設定會套用到 A、B 兩個方案。</p>
+        <div id="creditFields"></div>
+      </details>
+      <small>預算假設所選科目合格，未核實個人先修資格或豁免。考試同補堂時間要另查。</small>
+    </section>
+    <div class="checks">
+      <b>2026/27 Sem B · 畢業要求核對</b>
+      　2026/12/19–20 AIMS 班別快照
+      <p>
+        <b>AI Core · 2 科</b>
+        　IS6423、IS5542。IS6400 係 IS6423 嘅 precursor。IS5542 S02 星期六夜班額滿，只供模擬。IS6423
+        另有星期三日班，唔夾你嘅時間。
+      </p>
+      <p>
+        <b>Business Core · 4 個選項</b>
+        　MGT6310 冇先修要求。MS6219 要 MS5218。MKT6614 要 MKT5610，另列 MKT5612 做 precursor，夜班撞
+        IS6423。MS5215 喺今次 Sem B 清單搵唔到。
+      </p>
+      <p>
+        <b>Electives · 12 個選項</b>
+        　IS5413、IS5540、IS6640、IS6941 有夜班。IS6912 冇固定時段，要先攞導師批准。IS6620
+        只有平日日班。IS5238、IS5411、IS5740、IS5940、IS6335、IS6400 喺今次 Sem B 清單搵唔到。
+      </p>
+      <p>
+        <b>額外選項 · IS6924</b>
+        　MSAIB 專班，選修認列待確認。獲批前會獨立列出。Audit 容許最多兩科由 Programme Leader
+        批准嘅選修，其中一科可由商學院其他學系開辦。未核准嘅其他科目唔會自動計入。
+      </p>
+      <small>呢份清單只涵蓋 Audit 指名嘅選項同 IS6924，唔保證實時學額、未公布嘅班別或個別批核結果。</small>
+    </div>
+    <h2 class="controls" id="compare">比較候選科</h2>
+    <p class="controls">
+      剔選或取消就會更新課表。位數係 2026/12/19 AIMS 快照（IS6924、IS6912 係
+      12/20），唔會自動更新。試排唔會改動 AIMS。
+    </p>
+    <div id="options"></div>
+    <h2 id="outlines">官方課程大綱</h2>
+    <p>各科 PDF 同目錄會喺新分頁打開。比例按 2026/27 syllabus，開學後以老師公布為準。</p>
+    <div id="lib"></div>
+    <footer id="dates">
+      <b>選科日程</b>
+      <p>12/21 起申請非網上加科 · 12/23 起查 time ticket · 2027/1/4–1/18 網上選科 · 1/11 開學</p>
+      <a href="https://banweb.cityu.edu.hk/pls/PROD/hwscrssh_cityu.P_GetCrse">AIMS 查班</a>
+      　
+      <a href="https://degreeaudit.cityu.edu.hk:9040/dashboard/worksheets/WEB31">Degree Audit</a>
+      　
+      <a href="https://www.cityu.edu.hk/sgs/student/masters/coursereg/guide">SGS 日程</a>
+      　
+      <a href="https://www.cityu.edu.hk/sgs/student/masters/coursereg/process">學分限制</a>
+      <p>
+        只供個人規劃。A、B
+        方案會嘗試儲存喺本機瀏覽器，換裝置或瀏覽器未必保留。重新開啟或切換方案會保留試排結果，已登記班嘅改動會鎖定。CSV
+        係試排紀錄，唔會提交選科。
+      </p>
+    </footer>
+    <script>
+      "use strict";
+
+      const courses = {
+        IS6423: {
+          title: "AI for Business Applications",
+          short: "AI 商業應用",
+          category: "ai",
+          coursework: 50,
+          note: "參與練習 10% · 小組 40% · 兩部分要分別合格（平時分同期末試）",
+        },
+        IS5542: {
+          title: "Generative AI for Business",
+          short: "生成式 AI",
+          category: "ai",
+          coursework: 50,
+          note: "參與練習 10% · 小組 40% · 平時分同期末試要分別合格",
+        },
+        MGT6310: {
+          title: "People Analytics",
+          short: "人力分析",
+          category: "business",
+          coursework: 70,
+          note: "HR 數據分析 · 小組 30% · 練習 30% · 參與 10% · 三項均列明唔准用 GenAI",
+        },
+        IS6941: {
+          title: "Machine Learning and Social Media Analytics",
+          short: "機器學習",
+          category: "elective",
+          coursework: 100,
+          note: "個人測驗 40% · 小組 40%（兩項都禁用 GenAI）· 練習同反思各 10%",
+        },
+        IS5413: {
+          title: "Database Management Systems",
+          short: "資料庫管理",
+          category: "elective",
+          coursework: 30,
+          note: "資料庫設計同 SQL · 自備電腦 · 平時分同期末試要分別合格",
+        },
+        IS6640: {
+          title: "Information Systems Planning and Strategy",
+          short: "資訊系統策略",
+          category: "elective",
+          coursework: 60,
+          note: "資訊系統策略同業務規劃 · 平時分同期末試要分別合格",
+        },
+        IS5540: {
+          title: "Project Management and Quality Assurance",
+          short: "項目管理",
+          category: "elective",
+          coursework: 60,
+          note: "項目管理同品質保證 · WEB=N，要另申請",
+        },
+        MS6219: {
+          title: "Predictive Modeling and Forecasting for Business",
+          short: "商業預測",
+          category: "business",
+          coursework: 50,
+          note: "兩份功課共 20% · Project 30% · 要先修 MS5218",
+        },
+        MKT6614: {
+          title: "Advanced Marketing Analytics",
+          short: "市場分析",
+          category: "business",
+          coursework: 100,
+          note: "同 IS6423 S61 同時段 · 要先修 MKT5610，MKT5612 係 precursor",
+        },
+        IS6620: {
+          title: "Large Language Model with Prompt Engineering for Business",
+          short: "",
+          category: "elective",
+          coursework: 50,
+          note: "本學期 MSAIB 只有日堂，唔符合你嘅時間",
+        },
+        IS6400: {
+          title: "Business Data Analytics",
+          short: "",
+          category: "elective",
+          coursework: 60,
+          note: "2026/27 只列 Sem A，下年時間未定",
+        },
+        IS6912: {
+          title: "Information Systems Project",
+          short: "資訊系統項目",
+          category: "elective",
+          coursework: 100,
+          note: "D61 · CRN 10626 · AIMS 今期列 3 CU，冇時間，須經 AIMS 電子表格附導師批准電郵。大綱列兩學期 0–6 CU，請核對跨學期安排。",
+        },
+        IS6924: {
+          title: "AI-Powered Development for Business Innovation",
+          short: "AI 應用開發",
+          category: "elective",
+          coursework: 100,
+          note: "MSAIB 專班 · LIU Zhaobin · 冇先修要求 · 個人功課 30% · 期中項目 25% · 小組期末項目 35% · 參與 10% · 四項都容許用 GenAI",
+        },
+      };
+      const sections = [
+        {
+          crn: 13421,
+          code: "IS6423",
+          section: "S61",
+          day: 1,
+          period: "evening",
+          room: "LI 3505",
+          seats: "查 AIMS",
+        },
+        {
+          crn: 13420,
+          code: "IS5542",
+          section: "S01",
+          day: 6,
+          period: "morning",
+          room: "MMW 2450",
+          seats: "查 AIMS",
+        },
+        {
+          crn: 14011,
+          code: "MGT6310",
+          section: "S64",
+          day: 5,
+          period: "evening",
+          room: "LI 2610 / 4412",
+          seats: "85 位",
+        },
+        {
+          crn: 12177,
+          code: "IS6941",
+          section: "S61",
+          day: 3,
+          period: "evening",
+          room: "YEUNG LT-5",
+          seats: "84 位",
+        },
+        {
+          crn: 10747,
+          code: "IS5413",
+          section: "C61",
+          day: 5,
+          period: "evening",
+          room: "LAU LT-501",
+          seats: "103 位",
+        },
+        {
+          crn: 10624,
+          code: "IS6640",
+          section: "S61",
+          day: 4,
+          period: "evening",
+          room: "LAU LT-501",
+          seats: "95 位",
+        },
+        {
+          crn: 10622,
+          code: "IS5540",
+          section: "S61",
+          day: 4,
+          period: "evening",
+          room: "LI G600",
+          seats: "97 位",
+        },
+        {
+          crn: 14024,
+          code: "MS6219",
+          section: "CP2",
+          day: 4,
+          period: "evening",
+          room: "YEUNG G7510",
+          seats: "1 位",
+        },
+        {
+          crn: 15557,
+          code: "MKT6614",
+          section: "SA1",
+          day: 1,
+          period: "evening",
+          room: "LI 1614",
+          seats: "1 位",
+        },
+        { crn: 10626, code: "IS6912", section: "D61", day: 0, period: null, room: "待定", seats: "50 位" },
+        {
+          crn: 15881,
+          code: "IS6924",
+          section: "S61",
+          day: 3,
+          period: "evening",
+          room: "YEUNG G4702",
+          seats: "80 位 · 無候補",
+        },
+        {
+          crn: 13512,
+          code: "IS5542",
+          section: "S02",
+          day: 6,
+          period: "evening",
+          room: "YEUNG LT-5",
+          seats: "額滿",
+        },
+      ];
+      const byCRN = new Map(sections.map((row) => [row.crn, row]));
+      const groups = {
+        ai: { label: "AI Core", required: 9 },
+        business: { label: "Business Core", required: 9 },
+        elective: { label: "Electives", required: 12 },
+      };
+      const days = ["星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日"];
+      const periods = { morning: "10:00–12:50", evening: "19:00–21:50" };
+      const flags = {
+        13421: "IS6400 係 precursor",
+        10622: "要另交申請",
+        14024: "先修 MS5218",
+        15557: "先修 MKT5610，MKT5612 係 precursor",
+        10626: "時間待定 · 須導師批准",
+        15881: "選修認列待確認",
+        13512: "額滿 · 只供試排",
+      };
+      const CU = 3,
+        limit = 11;
+      const $ = (id) => document.getElementById(id);
+      const letter = () => "AB"[activePlan];
+      const label = (id) => byCRN.get(id).code + " " + byCRN.get(id).section;
+      const when = (row) => (row.day ? days[row.day - 1] + " " + periods[row.period] : "時間待定");
+      const sameCourse = (a, b) => byCRN.get(a).code === byCRN.get(b).code;
+      const sameSet = (a, b) => a.length === b.length && a.every((id) => b.includes(id));
+      const order = (id) => {
+        const r = byCRN.get(id);
+        return (r.day || 8) * 2 + Number(r.period === "evening");
+      };
+      const sorted = (ids) => [...ids].sort((a, b) => order(a) - order(b));
+      const total = (values) => values.reduce((sum, value) => sum + value, 0);
+
+      // Store section identities independently of the catalogue's display order.
+      const storeKey = "msaib.public.27.v2";
+      const oldKey = "msaib.public.27.v1";
+      const legacyIDs = [
+        13421,
+        13420,
+        14011,
+        12177,
+        10747,
+        10624,
+        10622,
+        14024,
+        15557,
+        null,
+        null,
+        10626,
+        15881,
+        13512,
+      ];
+      let enrolled = [],
+        plans = [[], []],
+        activePlan = 0,
+        locked = true;
+      let previous = { ai: 3, business: 6, elective: 3 };
+      let canSave = true;
+      const selected = () => plans[activePlan];
+      const has = (id) => selected().includes(id);
+      const protectedRow = (id) => locked && enrolled.some((base) => sameCourse(base, id));
+      const validIDs = (ids) =>
+        Array.isArray(ids) &&
+        ids.every((id) => byCRN.has(id)) &&
+        new Set(ids.map((id) => byCRN.get(id).code)).size === ids.length;
+
+      function restore() {
+        try {
+          const saved = localStorage.getItem(storeKey);
+          const legacy = saved === null;
+          const raw = legacy ? localStorage.getItem(oldKey) : saved;
+          if (raw === null) {
+            $("saveState").textContent = "只喺呢個瀏覽器儲存";
+            return;
+          }
+          const data = JSON.parse(raw);
+          if (legacy) {
+            const convert = (ids) =>
+              ids.map((index) => (Number.isInteger(index) ? legacyIDs[index] : null));
+            data.enrolled = convert(data.enrolled || []);
+            data.plans = data.plans.map(convert);
+            // v1 left an unused second plan blank after the first baseline was set.
+            if (!data.plans[1 - data.activePlan].length)
+              data.plans[1 - data.activePlan] = [...data.enrolled];
+            data.previous = previous;
+          }
+          if (
+            ![0, 1].includes(data.activePlan) ||
+            !validIDs(data.enrolled) ||
+            !Array.isArray(data.plans) ||
+            data.plans.length !== 2 ||
+            !data.plans.every(validIDs) ||
+            !Object.keys(groups).every(
+              (key) =>
+                Number.isInteger(data.previous[key]) &&
+                data.previous[key] >= 0 &&
+                data.previous[key] <= groups[key].required &&
+                data.previous[key] % CU === 0,
+            )
+          )
+            throw Error("Invalid schedule");
+          ({ enrolled, plans, activePlan, previous } = data);
+          $("saveState").textContent = legacy ? "已載入舊版方案" : "已載入本機方案";
+          if (legacy) persist();
+        } catch {
+          canSave = false;
+          $("saveState").textContent = "未能讀取舊資料，唔會覆寫。請下載 CSV 留底。";
+        }
+      }
+      function persist() {
+        if (!canSave) return;
+        try {
+          localStorage.setItem(storeKey, JSON.stringify({ enrolled, plans, activePlan, previous }));
+          $("saveState").textContent = "已儲存喺呢個瀏覽器";
+        } catch {
+          $("saveState").textContent = "未能自動儲存，請下載 CSV 留底";
+        }
+      }
+      function commitSelection(ids) {
+        plans[activePlan] = sorted(ids);
+        persist();
+        render();
+      }
+      function switchPlan(n) {
+        if (n === activePlan) return;
+        activePlan = n;
+        locked = true;
+        persist();
+        render();
+      }
+      function setBase() {
+        if (
+          !confirm(
+            "將目前方案設為原有課表？跟原有課表一樣嘅方案會同步更新，自訂組合會保留。呢個操作唔會改 AIMS。",
+          )
+        )
+          return;
+        const next = [...selected()];
+        plans = plans.map((ids) => (sameSet(ids, enrolled) ? [...next] : ids));
+        enrolled = next;
+        locked = true;
+        persist();
+        render();
+      }
+      function changeLock() {
+        locked = !locked;
+        if (locked) {
+          const extras = selected().filter((id) => !protectedRow(id));
+          commitSelection([...enrolled, ...extras]);
+        } else render();
+      }
+      function preset(id) {
+        locked = true;
+        const ids = [...enrolled];
+        if (id !== undefined && !protectedRow(id)) ids.push(id);
+        commitSelection(ids);
+      }
+      function toggle(id) {
+        if (!byCRN.has(id) || protectedRow(id)) return;
+        const next = selected().filter((k) => !sameCourse(k, id));
+        if (!has(id)) next.push(id);
+        commitSelection(next);
+      }
+
+      // Generate both controls from the same list of sections, including the project and full classes.
+      function setup() {
+        $("options").innerHTML = sections
+          .map((r) => {
+            const course = courses[r.code];
+            return `<section><label><b><input type="checkbox" value="${r.crn}"> ${label(r.crn)} · ${groups[course.category].label}</b>
+  ${course.title}<br>${when(r)}<br><small>CRN ${r.crn} · ${r.room} · ${r.seats}<br>${course.note}</small>
+  <span class="flag">${flags[r.crn] || ""}</span></label></section>`;
+          })
+          .join("");
+        $("options").addEventListener("change", (event) => toggle(Number(event.target.value)));
+        $("lib").innerHTML = Object.entries(courses)
+          .map(([code, c]) => {
+            const url = "https://www.cityu.edu.hk/catalogue/pg/202627/course/" + code;
+            return `<section><b>${code}</b>${c.title}<br>平時分 ${c.coursework}%　期末試 ${100 - c.coursework}%<p><small>${c.note}</small></p>
+  <div class="links"><a href="${url}.pdf" target="_blank" rel="noopener noreferrer" aria-label="${code} 官方 PDF">官方 PDF</a>
+  <a href="${url}.htm" target="_blank" rel="noopener noreferrer" aria-label="${code} 課程目錄">課程目錄</a></div></section>`;
+          })
+          .join("");
+        $("creditFields").innerHTML = Object.entries(groups)
+          .map(([key, g]) => {
+            const values = Array.from({ length: g.required / CU + 1 }, (_, i) => CU * i);
+            return `<label>${g.label} <select name="${key}">${values.map((n) => `<option value="${n}" ${n === previous[key] ? "selected" : ""}>${n} CU</option>`).join("")}</select></label>`;
+          })
+          .join("");
+        $("creditFields").addEventListener("change", (e) => {
+          previous[e.target.name] = Number(e.target.value);
+          persist();
+          render();
+        });
+        $("schedule").addEventListener("click", (event) => {
+          const btn = event.target.closest("button[data-crn]");
+          if (!btn) return;
+          const id = Number(btn.dataset.crn);
+          const container = btn.closest("table, #flexible");
+          toggle(id);
+          container.querySelector(`[data-crn="${id}"]`)?.focus({ preventScroll: true });
+        });
+      }
+      function card(r) {
+        const id = r.crn,
+          on = has(id),
+          base = enrolled.includes(id),
+          disabled = protectedRow(id);
+        let action = on ? "− 移除" : "＋ 試加";
+        if (base) action = on ? "已登記 · 試移除" : "還原已登記班";
+        else if (!on && selected().some((k) => sameCourse(id, k))) action = "模擬轉班";
+        if (disabled)
+          action = base
+            ? on
+              ? "已登記 · 已鎖定"
+              : "已移除 · 解鎖還原"
+            : on
+              ? "試轉班 · 已鎖定"
+              : "解鎖先可轉班";
+        const course = courses[r.code];
+        return `<button type="button" data-crn="${id}" aria-pressed="${on}" ${disabled ? "disabled" : ""}
+ class="lesson ${on ? (base ? "" : "try") : "off"}" title="${course.title} · ${r.seats}">
+ <b>${label(id)}</b>${course.short}<br>${r.room} · CRN ${id}
+ ${flags[id] ? `<span class="flag">${flags[id]}</span>` : ""}
+ <em>${action}</em><span class="printStatus">${base ? "已登記" : "試加"}</span></button>`;
+      }
+      function timetable() {
+        const slots = Object.keys(periods);
+        const hour = (t) => (t === "morning" ? "上午" : "晚上") + "<time>" + periods[t] + "</time>";
+        const day = (d) => days[d - 1];
+        const week = days.map((_, i) => i + 1);
+        function cell(d, t) {
+          const group = sections.filter((r) => r.day === d && r.period === t);
+          const clash = group.filter((r) => has(r.crn)).length > 1;
+          return "<td" + (clash ? ' class="clash">撞堂' : ">") + group.map(card).join("") + "</td>";
+        }
+        function grid(corner, cols, lines, colLabel, rowLabel, content) {
+          return (
+            '<thead><tr><th scope="col">' +
+            corner +
+            "</th>" +
+            cols.map((c) => '<th scope="col">' + colLabel(c) + "</th>").join("") +
+            "</tr></thead><tbody>" +
+            lines
+              .map(
+                (l) =>
+                  '<tr><th scope="row">' +
+                  rowLabel(l) +
+                  "</th>" +
+                  cols.map((c) => content(c, l)).join("") +
+                  "</tr>",
+              )
+              .join("") +
+            "</tbody>"
+          );
+        }
+        $("desktopPlan").innerHTML = grid("時段", week, slots, day, hour, cell);
+        $("mobilePlan").innerHTML = grid("星期", slots, week, hour, day, (t, d) => cell(d, t));
+        $("flexible").innerHTML = sections
+          .filter((r) => !r.day)
+          .map(card)
+          .join("");
+        const used = new Set(
+          selected()
+            .map((id) => byCRN.get(id).day)
+            .filter(Boolean),
+        );
+        const free = week.filter((d) => !used.has(d)).map(day);
+        $("loadStats").textContent =
+          "已知時段每週返學 " +
+          used.size +
+          " 日" +
+          (free.length ? "　·　" + free.join("、") + " 冇排堂" : "");
+        $("weekTitle").textContent = "每週課表 · 方案 " + letter() + " · " + selected().length * CU + " CU";
+      }
+      function printWeek() {
+        document.body.classList.add("only");
+        try {
+          window.print();
+        } finally {
+          document.body.classList.remove("only");
+        }
+      }
+
+      function compare() {
+        const ids = selected();
+        const added = ids.filter((id) => !enrolled.includes(id)),
+          removed = enrolled.filter((id) => !has(id));
+        const line = (id) =>
+          `<div class="line ${added.includes(id) ? "new" : ""}"><span>${when(byCRN.get(id))}</span><strong>${label(id)}</strong><span>${byCRN.get(id).room}</span></div>`;
+        $("baseTotal").textContent = "· " + enrolled.length * CU + " CU";
+        $("original").innerHTML = enrolled.map(line).join("") || "喺下面揀班，再撳「設定原有課表」。";
+        $("trial").innerHTML = ids.map(line).join("") || "暫時冇揀科";
+        const exams = ids.filter((id) => courses[byCRN.get(id).code].coursework < 100).length;
+        $("trialTitle").textContent = `試排 ${letter()} · ${ids.length * CU} CU · ${exams} 科有期末試`;
+        const list = (items) => items.map(label).join("、");
+        $("changes").textContent =
+          [added.length ? "試加 " + list(added) : "", removed.length ? "試移除 " + list(removed) : ""]
+            .filter(Boolean)
+            .join("　") || "同原有課表一樣";
+        $("lockBtn").disabled = enrolled.length === 0;
+        $("lockBtn").textContent = !enrolled.length
+          ? "未設定原有課表"
+          : locked
+            ? "已鎖定 · 解鎖試排"
+            : "重新上鎖並還原原有班別";
+        $("lockBtn").setAttribute("aria-pressed", String(locked));
+        ["aBtn", "bBtn"].forEach((id, n) => {
+          $(id).className = n === activePlan ? "active" : "";
+          $(id).setAttribute("aria-pressed", String(n === activePlan));
+        });
+      }
+      function assess() {
+        const problems = [],
+          notes = [],
+          pending = [],
+          bySlot = new Map();
+        const ids = selected(),
+          load = CU * ids.length;
+        if (load > limit) problems.push(`超過 part-time ${limit} CU 上限，請減科。`);
+        const applied = { ai: 0, business: 0, elective: 0 };
+        for (const id of ids) {
+          const r = byCRN.get(id);
+          if (r.day) {
+            const slot = when(r);
+            if (!bySlot.has(slot)) bySlot.set(slot, []);
+            bySlot.get(slot).push(r.code);
+          }
+          if (flags[id]) notes.push(r.code + " · " + flags[id]);
+          // The section still counts towards the attempted load even if credit recognition is pending.
+          if (r.code === "IS6924") {
+            pending.push(r.code);
+            continue;
+          }
+          applied[courses[r.code].category] += CU;
+        }
+        for (const [slot, codes] of bySlot) {
+          if (codes.length > 1) problems.push(`${slot}　${codes.join("、")} 撞堂。`);
+        }
+        const remaining = {},
+          extra = [];
+        for (const [key, group] of Object.entries(groups)) {
+          const gap = group.required - previous[key] - applied[key];
+          remaining[key] = Math.max(gap, 0);
+          if (gap < 0) extra.push(`${group.label} 多出嘅 ${-gap} CU 未計入畢業學分。`);
+        }
+        notes.push(...extra);
+        const kept = ids.filter((id) => enrolled.includes(id)).length;
+        const headline = `Sem B　${load} CU　·　保留 ${kept * CU} CU　·　試加 ${load - kept * CU} CU`;
+        const status = problems.length
+          ? problems.join(" ")
+          : !ids.length
+            ? "揀選課表上嘅班別開始試排。"
+            : "已知時段冇撞堂，符合兼讀制學分上限。";
+        const required = total(Object.values(groups).map((g) => g.required));
+        return {
+          headline,
+          status,
+          problems,
+          notes,
+          pending,
+          remaining,
+          required,
+          projected: required - total(Object.values(remaining)),
+        };
+      }
+      function showProgress(a) {
+        $("summary").className = a.problems.length ? "bad" : "";
+        $("summary").innerHTML =
+          `<b>${a.headline}</b><br>${a.status}` +
+          (a.notes.length ? `<div class="note">${a.notes.join("　·　")}</div>` : "");
+        const before = total(Object.keys(groups).map((k) => previous[k]));
+        $("creditTitle").textContent = `之前學分 ${before} CU · 撳呢度更改（初始值係例子）`;
+        const gaps = Object.entries(a.remaining).map(([key, n]) => groups[key].label + " " + n + " CU");
+        $("road").innerHTML = a.problems.length
+          ? "請先處理撞堂或超額，再睇畢業學分預算。"
+          : `<b>預計 ${a.projected} / ${a.required} CU</b>（之前 ${before} CU ＋ 本方案可計 ${a.projected - before} CU）
+  <progress aria-label="預計畢業學分" max="${a.required}" value="${a.projected}"></progress>
+  ${a.projected === a.required ? "按以上假設已達學分要求。" : "仲欠 " + gaps.join("、") + "。"}`;
+        if (a.pending.length) {
+          const credit = Math.min(CU * a.pending.length, a.remaining.elective);
+          $("road").innerHTML +=
+            `<div class="note">${a.pending.join("、")} 嘅 ${CU * a.pending.length} CU 待確認，未計入畢業預算。${!a.problems.length && credit ? "如果獲批做選修，預計合共 " + (a.projected + credit) + " CU。" : ""}</div>`;
+        }
+      }
+      function planRows() {
+        const a = assess();
+        const lines = [
+          [
+            "方案",
+            "試排狀態",
+            "科目",
+            "名稱",
+            "班別",
+            "CRN",
+            "時間",
+            "課室",
+            "計入方案 CU",
+            "平時分 %",
+            "期末試 %",
+            "備註",
+            "方案提示",
+          ],
+        ];
+        for (const id of sorted(new Set([...enrolled, ...selected()]))) {
+          const r = byCRN.get(id),
+            c = courses[r.code];
+          lines.push([
+            letter(),
+            !has(id) ? "試移除" : enrolled.includes(id) ? "保留" : "試加",
+            r.code,
+            c.title,
+            r.section,
+            r.crn,
+            when(r),
+            r.room,
+            has(id) ? CU : 0,
+            c.coursework,
+            100 - c.coursework,
+            flags[id] || "",
+            [a.headline, a.status, ...a.notes].join("　"),
+          ]);
+        }
+        return lines;
+      }
+      function exportPlan() {
+        const csv = planRows()
+          .map((line) => line.map((value) => '"' + String(value).replaceAll('"', '""') + '"').join(","))
+          .join("\r\n");
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(new Blob(["\ufeff", csv], { type: "text/csv;charset=utf-8" }));
+        link.download = "MSAIB-SemB-Plan-" + letter() + ".csv";
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 5000);
+      }
+      function render() {
+        for (const box of $("options").querySelectorAll("input")) {
+          box.checked = has(Number(box.value));
+          box.disabled = protectedRow(Number(box.value));
+        }
+        showProgress(assess());
+        compare();
+        timetable();
+        $("week").innerHTML =
+          selected()
+            .map((id) => {
+              const r = byCRN.get(id),
+                base = enrolled.includes(id);
+              return `<article class="${base ? "" : "add"}">${when(r)}<b>${label(id)}</b>${courses[r.code].title}<br>${r.room}<br><small>CRN ${id} · ${base ? "已登記" : "試加"}</small></article>`;
+            })
+            .join("") || "暫時冇揀科。";
+      }
+      restore();
+      setup();
+      render();
+    </script>
+  </body>
+</html>
